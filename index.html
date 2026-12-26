@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마우나 1번 홀 공략 시제품</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <p class="eyebrow">MAUNA OCEAN CC · MAUNA COURSE</p>
+    <h1>마우나 1번 홀 공략 시제품</h1>
+    <p>파4 · 핸디캡 5 · 화이트1 325m · 좁은 페어웨이와 언듈레이션, 좌우 OB 주의</p>
+  </div>
+  <button id="strategyBtn" class="primary">아마추어 화이트 전략 추천</button>
+</header>
+
+<main>
+<section class="card wide">
+  <div class="row between"><h2>3D 홀 모델</h2>
+    <div class="seg" id="views">
+      <button data-view="tee" class="on">티에서</button><button data-view="top">위에서</button><button data-view="green">그린 쪽</button>
+    </div>
+  </div>
+  <canvas id="hole3d" width="1100" height="560" aria-label="마우나 1번 홀 3D 모델"></canvas>
+  <p class="note">드래그해 돌려볼 수 있고, 카메라는 지면 아래로 내려가지 않습니다. 지형·고도·경사는 실측이 아닌 시제품 모델입니다.</p>
+</section>
+
+<section class="card">
+  <h2>티샷 구질·티 위치·생존율</h2>
+  <label>구질
+    <select id="shape">
+      <option value="straight">스트레이트</option>
+      <option value="draw">드로우</option>
+      <option value="fade" selected>페이드</option>
+      <option value="hook">훅</option>
+      <option value="slice">슬라이스</option>
+    </select>
+  </label>
+  <div class="seg" id="teeSide">
+    <button data-side="left">티박스 왼쪽</button><button data-side="center">중앙</button><button data-side="right" class="on">오른쪽</button>
+  </div>
+  <p id="sideRates" class="rates"></p>
+  <label>에이밍 <output id="aimOut"></output><input id="aim" type="range" min="-18" max="18" step="1" value="-4"></label>
+  <label>캐리 <output id="carryOut"></output><input id="carry" type="range" min="150" max="280" step="5" value="215"></label>
+  <label>좌우 편차 <output id="dispOut"></output><input id="disp" type="range" min="8" max="45" step="1" value="22"></label>
+  <div class="big"><span>생존율</span><strong id="survival">-</strong></div>
+  <p id="teeAdvice"></p>
+  <div class="row"><button id="bestBtn">최적 조합 적용</button><button id="saveProfile">내 샷 프로필로 저장</button></div>
+  <p class="note">페이드·슬라이스는 티박스 오른쪽, 드로우·훅은 왼쪽에 서면 시야가 열리고 곡구 방향으로 여유가 생깁니다.</p>
+</section>
+
+<section class="card">
+  <h2>고도차 프로파일</h2>
+  <canvas id="profile" width="700" height="300"></canvas>
+  <p class="note">고정 스케일 · 10m 격자 · 세로 2배 과장 표기. 실제 고도는 시제품 모델값입니다.</p>
+</section>
+
+<section class="card">
+  <h2>핀 위치 9등분 · 어프로치</h2>
+  <div class="greenWrap">
+    <div id="pinGrid" class="pinGrid" aria-label="핀 위치 9등분"></div>
+    <div class="bunker b1">벙커</div><div class="bunker b2">벙커</div><div class="bunker b3">벙커</div>
+  </div>
+  <p id="approachAdvice"></p>
+</section>
+
+<section class="card">
+  <h2>퍼팅 시뮬레이터</h2>
+  <canvas id="putt" width="700" height="380"></canvas>
+  <p class="note">그린 위를 손으로 끌어 좌우 에임과 세기를 조절하세요. 아래 게이지로도 조절할 수 있습니다.</p>
+  <label>그린 속도 <output id="speedOut"></output><input id="speed" type="range" min="2.0" max="3.6" step="0.1" value="2.8"></label>
+  <p id="speedState" class="note"></p>
+  <label>에임 <output id="puttAimOut"></output><input id="puttAim" type="range" min="-60" max="60" step="1" value="0"></label>
+  <label>세기 <output id="puttPowerOut"></output><input id="puttPower" type="range" min="50" max="150" step="1" value="100"></label>
+  <div class="row"><button id="recAim">추천 에임 적용</button><button id="unlockSpeed" hidden>그린 속도 고정 해제</button></div>
+  <p id="puttResult" class="big2"></p>
+</section>
+
+<section class="card wide">
+  <h2>방문 기록</h2>
+  <form id="visitForm" class="visitForm">
+    <input name="date" type="date" required>
+    <input name="score" type="number" min="2" max="12" placeholder="이 홀 타수" required>
+    <input name="fairway" type="number" min="0" max="100" placeholder="페어웨이 안착 %">
+    <input name="memo" placeholder="메모">
+    <button class="primary">기록 추가</button>
+  </form>
+  <p id="visitSummary"></p>
+  <ul id="visits"></ul>
+  <p class="note">프로필과 방문 기록은 이 브라우저의 localStorage에만 저장됩니다.</p>
+</section>
+
+<section class="card wide">
+  <h2>출처와 한계</h2>
+  <ul>
+    <li><a href="https://kr.golfklubb.com/golf/mauna-ocean-cc/" target="_blank" rel="noreferrer">마우나오션CC 코스·거리 정보</a></li>
+    <li><a href="https://kaypen.tistory.com/1871" target="_blank" rel="noreferrer">마우나 코스 1번 홀 공략 소개</a></li>
+    <li><a href="https://www.golfdigest.com/story/tom-watson-shape-your-shots" target="_blank" rel="noreferrer">Golf Digest — 구질과 티박스 위치</a></li>
+    <li><a href="https://golf.com/instruction/driving/use-tee-box-position-to-your-advantage-play-smart/" target="_blank" rel="noreferrer">GOLF — 티박스 위치 활용</a></li>
+    <li><a href="https://www.golfdigest.com/story/master-the-dogleg-tips-stay-ahead-of-the-curve" target="_blank" rel="noreferrer">Golf Digest — 아마추어 티샷 전략</a></li>
+  </ul>
+  <p class="note">파·거리·홀 특성은 공개 자료를 참고했습니다. 지형, 고도, 그린 경사, 벙커 위치와 생존율은 실측이 아닌 시제품 모델입니다.</p>
+</section>
+</main>
+
+<dialog id="strategyDialog">
+  <div class="row between"><h2>아마추어 화이트 전략 추천</h2><button id="closeDialog">닫기</button></div>
+  <div id="strategyBody"></div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
